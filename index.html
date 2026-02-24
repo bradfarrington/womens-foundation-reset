@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Women's Foundations Reset Programme</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #FAF6F1;
+      --warm-white: #FDF9F5;
+      --blush: #E8C4B0;
+      --terracotta: #C2714F;
+      --rust: #A0522D;
+      --sage: #8A9E8C;
+      --deep: #2C2420;
+      --mid: #6B4F3A;
+      --light-text: #9A8070;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--deep);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(194, 113, 79, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse at 20% 80%, rgba(138, 158, 140, 0.12) 0%, transparent 50%);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 196, 176, 0.15);
+      border: 1px solid rgba(232, 196, 176, 0.3);
+      color: var(--blush);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 2px;
+      margin-bottom: 36px;
+      width: fit-content;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--warm-white);
+      margin-bottom: 12px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--blush);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--blush);
+      margin-bottom: 32px;
+      letter-spacing: 0.5px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(250, 246, 241, 0.65);
+      max-width: 440px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--terracotta);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+      text-align: center;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: var(--rust);
+      transform: translateY(-1px);
+    }
+
+    .spots-note {
+      font-size: 12px;
+      color: rgba(232, 196, 176, 0.6);
+      letter-spacing: 0.5px;
+    }
+
+    .spots-note span {
+      color: var(--blush);
+      font-weight: 500;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .hero-visual {
+      width: 380px;
+      height: 520px;
+      border-radius: 200px 200px 0 0;
+      background: linear-gradient(160deg, rgba(194, 113, 79, 0.25) 0%, rgba(138, 158, 140, 0.15) 100%);
+      border: 1px solid rgba(232, 196, 176, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 60px 40px;
+      position: relative;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 190px 190px 0 0;
+      border: 1px solid rgba(232, 196, 176, 0.1);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--blush);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(232, 196, 176, 0.5);
+      margin-top: 4px;
+    }
+
+    .stat-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(232, 196, 176, 0.2);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 100px 80px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    /* ── PAIN SECTION ── */
+    .pain-section {
+      background: var(--warm-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .pain-section h2 {
+      margin-bottom: 28px;
+    }
+
+    .pain-intro {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 24px;
+    }
+
+    .pain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .pain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--mid);
+    }
+
+    .pain-list li::before {
+      content: '—';
+      color: var(--terracotta);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pain-quote {
+      background: var(--deep);
+      color: var(--warm-white);
+      padding: 48px;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .pain-quote::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      font-weight: 300;
+      color: var(--terracotta);
+      position: absolute;
+      top: -20px;
+      left: 36px;
+      line-height: 1;
+    }
+
+    .pain-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.6;
+      font-style: italic;
+      margin-top: 40px;
+    }
+
+    .pain-quote cite {
+      display: block;
+      margin-top: 20px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blush);
+      font-style: normal;
+    }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      background: var(--cream);
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 100px 40px;
+    }
+
+    .story-section h2 {
+      margin-bottom: 40px;
+    }
+
+    .story-body {
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--mid);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .story-body strong {
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .story-highlight {
+      background: var(--deep);
+      color: var(--warm-white);
+      padding: 36px 48px;
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.6;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    /* ── WHAT YOU GET ── */
+    .get-section {
+      background: var(--deep);
+      color: var(--warm-white);
+    }
+
+    .get-section .section-label {
+      color: var(--blush);
+    }
+
+    .get-section h2 {
+      color: var(--warm-white);
+      margin-bottom: 60px;
+    }
+
+    .get-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: rgba(232, 196, 176, 0.1);
+    }
+
+    .get-card {
+      background: var(--deep);
+      padding: 48px 44px;
+      transition: background 0.3s ease;
+    }
+
+    .get-card:hover {
+      background: rgba(194, 113, 79, 0.08);
+    }
+
+    .get-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(232, 196, 176, 0.3);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 18px;
+    }
+
+    .get-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--blush);
+      margin-bottom: 12px;
+    }
+
+    .get-card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(250, 246, 241, 0.6);
+    }
+
+    /* ── 10 STEPS ── */
+    .steps-section {
+      background: var(--warm-white);
+    }
+
+    .steps-section h2 {
+      margin-bottom: 16px;
+    }
+
+    .steps-intro {
+      font-size: 16px;
+      color: var(--light-text);
+      margin-bottom: 60px;
+      max-width: 520px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+
+    .step-item {
+      padding: 36px 28px;
+      border-right: 1px solid rgba(44, 36, 32, 0.08);
+      border-bottom: 1px solid rgba(44, 36, 32, 0.08);
+      transition: background 0.3s ease;
+    }
+
+    .step-item:nth-child(5n) {
+      border-right: none;
+    }
+
+    .step-item:nth-child(n+6) {
+      border-bottom: none;
+    }
+
+    .step-item:hover {
+      background: rgba(194, 113, 79, 0.04);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: rgba(194, 113, 79, 0.25);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--deep);
+      line-height: 1.4;
+    }
+
+    /* ── PROGRAMME DETAILS ── */
+    .details-section {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .details-section h2 {
+      margin-bottom: 40px;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(44, 36, 32, 0.08);
+    }
+
+    .detail-row:first-child {
+      border-top: 1px solid rgba(44, 36, 32, 0.08);
+    }
+
+    .detail-key {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--light-text);
+      width: 120px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .detail-val {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--mid);
+    }
+
+    .detail-val strong {
+      color: var(--deep);
+      font-weight: 500;
+    }
+
+    /* ── PRICING ── */
+    .pricing-box {
+      background: var(--deep);
+      padding: 56px 48px;
+      border-radius: 4px;
+      color: var(--warm-white);
+    }
+
+    .pricing-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--blush);
+      margin-bottom: 8px;
+    }
+
+    .price-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--warm-white);
+      line-height: 1;
+      margin: 24px 0 6px;
+    }
+
+    .price-plan {
+      font-size: 13px;
+      color: rgba(232, 196, 176, 0.6);
+      margin-bottom: 36px;
+    }
+
+    .price-plan a {
+      color: var(--blush);
+    }
+
+    .inclusions {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .inclusions li {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(250, 246, 241, 0.75);
+      align-items: flex-start;
+    }
+
+    .inclusions li::before {
+      content: '✓';
+      color: var(--terracotta);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .btn-pricing {
+      display: block;
+      background: var(--terracotta);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 20px;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+      margin-bottom: 16px;
+    }
+
+    .btn-pricing:hover {
+      background: var(--rust);
+      transform: translateY(-1px);
+    }
+
+    .spots-warning {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(232, 196, 176, 0.5);
+    }
+
+    .spots-warning span {
+      color: var(--blush);
+    }
+
+    /* ── WHO IS THIS FOR ── */
+    .who-section {
+      background: var(--warm-white);
+      text-align: center;
+      padding: 100px 80px;
+    }
+
+    .who-section h2 {
+      margin-bottom: 16px;
+    }
+
+    .who-intro {
+      font-size: 16px;
+      color: var(--light-text);
+      max-width: 540px;
+      margin: 0 auto 60px;
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .who-card {
+      background: var(--cream);
+      padding: 36px 30px;
+      border-radius: 4px;
+      text-align: left;
+      border: 1px solid rgba(44, 36, 32, 0.06);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .who-card:hover {
+      border-color: var(--blush);
+      transform: translateY(-3px);
+    }
+
+    .who-icon {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .who-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 10px;
+    }
+
+    .who-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--light-text);
+    }
+
+    /* ── NATUROPATH BIO ── */
+    .bio-section {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .bio-visual {
+      background: linear-gradient(145deg, rgba(194, 113, 79, 0.15), rgba(138, 158, 140, 0.1));
+      border: 1px solid rgba(194, 113, 79, 0.2);
+      border-radius: 4px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .bio-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .bio-title {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--light-text);
+    }
+
+    .credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .cred-tag {
+      background: rgba(44, 36, 32, 0.06);
+      font-size: 12px;
+      color: var(--mid);
+      padding: 8px 14px;
+      border-radius: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .bio-text h2 {
+      margin-bottom: 24px;
+    }
+
+    .bio-text p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: var(--deep);
+      text-align: center;
+      padding: 120px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(194, 113, 79, 0.2) 0%, transparent 60%);
+    }
+
+    .final-cta>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cta .section-label {
+      color: var(--blush);
+      margin-bottom: 20px;
+    }
+
+    .final-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--warm-white);
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .final-cta h2 em {
+      color: var(--blush);
+      font-style: italic;
+    }
+
+    .final-cta p {
+      font-size: 16px;
+      color: rgba(250, 246, 241, 0.55);
+      margin-bottom: 48px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .final-cta .btn-primary {
+      font-size: 14px;
+      padding: 22px 56px;
+      margin: 0 auto 16px;
+      display: block;
+      width: fit-content;
+    }
+
+    .final-spots {
+      font-size: 12px;
+      color: rgba(232, 196, 176, 0.4);
+    }
+
+    .final-spots span {
+      color: var(--blush);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1A1210;
+      padding: 32px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(250, 246, 241, 0.4);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(250, 246, 241, 0.25);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      section {
+        padding: 72px 32px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: 80px 32px 48px;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .pain-section,
+      .details-section,
+      .bio-section {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .get-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .who-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .who-section {
+        padding: 72px 32px;
+      }
+
+      .final-cta {
+        padding: 80px 32px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 28px 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="badge">New Group Programme · Starting End of March 2026</div>
+      <h1>The Women's<br /><em>Foundations Reset</em><br />Programme</h1>
+      <p class="hero-sub">10 weeks. 10 steps. Heal from within.</p>
+      <p class="hero-desc">
+        Clear skin. Balanced hormones. No more bloating after every meal.
+        This is the programme your doctor never offered you — guided by a qualified Naturopath & Nutritionist who's
+        healed herself first.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#" class="btn-primary">Yes, I'm Ready — Join the Programme</a>
+        <p class="spots-note"><span>⚠ Limited spots available.</span> Once they're gone, they're gone.</p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="stat-item">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Weeks of Healing</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Foundation Steps</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Supportive Community</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAIN POINTS ── -->
+  <section class="pain-section">
+    <div>
+      <p class="section-label">Does this sound familiar?</p>
+      <h2>You're doing <em>everything right</em> and still feel awful</h2>
+      <p class="pain-intro">
+        You eat well. You exercise. You've Googled everything. And yet — your skin keeps breaking out, your hormones
+        feel like they're running the show, and bloating is just part of your daily reality.
+      </p>
+      <ul class="pain-list">
+        <li>Chronic acne that doesn't respond to anything you try</li>
+        <li>Hormonal PMS that derails you every single month</li>
+        <li>Daily bloating that makes you dread mealtimes</li>
+        <li>Doctors who dismiss you and tell you to just go back on the pill</li>
+        <li>A feeling that your body is fighting against you</li>
+      </ul>
+      <p style="font-size: 15px; color: var(--light-text); line-height: 1.8;">
+        These symptoms are <strong style="color: var(--terracotta);">common</strong> — but they are not <strong
+          style="color: var(--terracotta);">normal</strong>. And they're not something you just have to live with.
+      </p>
+    </div>
+    <div class="pain-quote">
+      <p>I know what it's like to do everything right and still feel awful. I struggled with chronic acne, hormonal PMS,
+        and daily bloating for years — and I was dismissed by so many doctors.</p>
+      <cite>— Your Programme Guide, Naturopath & Nutritionist</cite>
+    </div>
+  </section>
+
+  <!-- ── STORY ── -->
+  <section style="background: var(--cream); padding: 100px 80px;">
+    <div style="max-width: 780px; margin: 0 auto;">
+      <p class="section-label" style="text-align: center;">My story</p>
+      <h2 style="text-align: center; margin-bottom: 48px;">Once I learned how to <em>heal from within</em>, everything
+        changed</h2>
+      <div class="story-body">
+        <p>
+          I spent years being told my symptoms were just "part of being a woman." Sent away with a prescription for the
+          pill, with no real answers and no real support. I was frustrated, dismissed, and exhausted.
+        </p>
+        <p>
+          So I educated myself. I trained as a Naturopath and Nutritionist and I began to understand the <strong>root
+            causes</strong> behind my symptoms — not just masking them. And slowly, everything changed. My skin cleared.
+          My PMS became manageable. The bloating that once ruled my day-to-day life? Gone.
+        </p>
+        <div class="story-highlight">
+          "I realised that so many other women are dealing with the same issues — and because they're so common, they've
+          been so normalised. That's exactly why I created the 10 Foundation Steps."
+        </div>
+        <p>
+          I've used this framework on myself and now with my 1:1 clients — and for the first time, I'm bringing it into
+          a group programme, so that every woman can have access to this kind of support. Because I believe deeply in
+          the power of <strong>community healing</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT YOU GET ── -->
+  <section class="get-section">
+    <p class="section-label">What's included</p>
+    <h2 style="color: var(--warm-white); margin-bottom: 60px;">Everything you need to <em>heal together</em></h2>
+    <div class="get-grid">
+      <div class="get-card">
+        <div class="get-icon">📞</div>
+        <h3>Live Group Calls</h3>
+        <p>Weekly live sessions where we work through the foundations together, answer your questions, and keep you
+          accountable throughout your 10-week journey.</p>
+      </div>
+      <div class="get-card">
+        <div class="get-icon">📚</div>
+        <h3>Course Materials & Modules</h3>
+        <p>Comprehensive, easy-to-follow modules built on my 10-step healing framework — the exact same steps I used on
+          myself and use with my 1:1 clients.</p>
+      </div>
+      <div class="get-card">
+        <div class="get-icon">🌿</div>
+        <h3>Supportive Community</h3>
+        <p>Access to a private group of women who truly get it. No more feeling alone in this. Inspired by my Sunday
+          social events, this community is built for connection and real healing.</p>
+      </div>
+      <div class="get-card">
+        <div class="get-icon">💬</div>
+        <h3>1:1 Support Elements</h3>
+        <p>Personalised touchpoints so that your individual symptoms, history, and goals don't get lost in a group
+          setting. You are seen here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 10 STEPS ── -->
+  <section class="steps-section">
+    <p class="section-label">The Framework</p>
+    <h2>The 10 Foundation <em>Steps to Healing</em></h2>
+    <p class="steps-intro">The exact framework I used to heal myself — now available to you over 10 supported weeks.</p>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-title">Understanding Your Body & Its Signals</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-title">Gut Health as the Foundation</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-title">Hormonal Balance & Cycle Awareness</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-title">Nutrition for Healing Skin & Hormones</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-title">Reducing Inflammation Naturally</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">06</div>
+        <div class="step-title">Stress, Cortisol & the Hormone Connection</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">07</div>
+        <div class="step-title">Liver Support & Detoxification</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">08</div>
+        <div class="step-title">Blood Sugar Balance</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">09</div>
+        <div class="step-title">Sleep, Recovery & Healing</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">10</div>
+        <div class="step-title">Building Sustainable Long-Term Habits</div>
+      </div>
+    </div>
+    <p style="font-size: 13px; color: var(--light-text); margin-top: 24px; font-style: italic;">* Step titles are
+      indicative — full module breakdown shared upon enrolment</p>
+  </section>
+
+  <!-- ── PROGRAMME DETAILS + PRICING ── -->
+  <section class="details-section">
+    <div>
+      <p class="section-label">Programme Details</p>
+      <h2>Everything you need <em>to know</em></h2>
+      <div class="detail-row">
+        <div class="detail-key">Start Date</div>
+        <div class="detail-val"><strong>End of March 2026</strong><br />Exact date confirmed upon enrolment</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Duration</div>
+        <div class="detail-val"><strong>10 Weeks</strong></div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Format</div>
+        <div class="detail-val">Live group calls + self-paced modules + community access + 1:1 elements</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Led By</div>
+        <div class="detail-val"><strong>Qualified Naturopath & Nutritionist</strong><br />With lived experience of these
+          same symptoms</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Access</div>
+        <div class="detail-val">Online — join from anywhere</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Spots</div>
+        <div class="detail-val"><strong style="color: var(--terracotta);">Limited availability</strong> — this is
+          intentionally kept small</div>
+      </div>
+    </div>
+    <div class="pricing-box">
+      <h3>Investment</h3>
+      <p style="font-size: 14px; color: rgba(232,196,176,0.5); margin-top: 4px;">The Women's Foundations Reset Programme
+      </p>
+      <div class="price-main">£477</div>
+      <p class="price-plan">Payment plan available — <a href="#">get in touch to discuss options</a></p>
+      <ul class="inclusions">
+        <li>10 weeks of live group calls</li>
+        <li>Full access to all course modules</li>
+        <li>Private community membership</li>
+        <li>1:1 personalised support elements</li>
+        <li>Lifetime access to materials</li>
+      </ul>
+      <a href="#" class="btn-pricing">Secure My Spot Now</a>
+      <p class="spots-warning"><span>⚠ Limited spaces available.</span> Once full, the waitlist opens.</p>
+    </div>
+  </section>
+
+  <!-- ── WHO IS THIS FOR ── -->
+  <section class="who-section">
+    <p class="section-label">Is this for you?</p>
+    <h2>This programme is for you if…</h2>
+    <p class="who-intro">You don't have to keep suffering in silence. If any of these resonate, you're in the right
+      place.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">🌿</div>
+        <h4>You're tired of being dismissed</h4>
+        <p>You've been told your symptoms are normal and just to go on the pill — but you know there's a deeper answer
+          out there.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">✨</div>
+        <h4>You want to heal naturally</h4>
+        <p>You're ready to address root causes — not just mask symptoms — using natural, evidence-informed approaches.
+        </p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🤝</div>
+        <h4>You want community support</h4>
+        <p>You're done going it alone. You want to heal alongside women who genuinely understand what you're going
+          through.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🔍</div>
+        <h4>You're ready for real answers</h4>
+        <p>You've tried the diets, the supplements, the advice — and you're ready for a structured, supported,
+          expert-led approach.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🌸</div>
+        <h4>Your skin, hormones, or gut are suffering</h4>
+        <p>Chronic acne, hormonal PMS, bloating, or a combination — these are the exact symptoms this programme is built
+          around.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">💛</div>
+        <h4>You want lasting change</h4>
+        <p>Not a quick fix. A genuine foundation reset that gives you the tools and knowledge to stay well for the long
+          term.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BIO ── -->
+  <section class="bio-section">
+    <div class="bio-visual">
+      <div class="bio-initials">N&amp;N</div>
+      <div class="bio-title">Your Programme Guide</div>
+      <div class="credentials">
+        <div class="cred-tag">🌿 Qualified Naturopath</div>
+        <div class="cred-tag">🥗 Registered Nutritionist</div>
+        <div class="cred-tag">💬 1:1 Client Practitioner</div>
+        <div class="cred-tag">🌸 Community Educator</div>
+      </div>
+    </div>
+    <div class="bio-text">
+      <p class="section-label">Your guide</p>
+      <h2>A practitioner who has <em>lived this</em></h2>
+      <p>I'm a qualified Naturopath and Nutritionist — but more importantly, I've been exactly where you are. I
+        struggled with chronic acne, hormonal PMS, and daily bloating for years. I was dismissed by doctors and left to
+        figure it out alone.</p>
+      <p>That experience is what drives everything I do. It's why I trained, why I developed the 10 Foundation Steps,
+        and why I created my Sunday social events to educate women about their bodies.</p>
+      <p>Now, for the first time, I'm bringing everything I know into a group programme — because I believe healing is
+        more powerful when we do it together, and every woman deserves access to this level of support.</p>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final-cta">
+    <p class="section-label">Ready to reset?</p>
+    <h2>This is your invitation to <em>heal from within</em></h2>
+    <p>Limited spots. A supported community. 10 weeks that could change everything.</p>
+    <a href="#" class="btn-primary">Yes — I Want to Join the Programme</a>
+    <p class="final-spots">Investment: £477 · <span>Payment plan available</span> · Starting end of March 2026</p>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-brand">The Women's Foundations Reset Programme</div>
+    <div class="footer-copy">© 2026 · Naturopath & Nutritionist · All rights reserved</div>
+  </footer>
+
+  <script>
+    // Configuration: Add your Webhook URL and Stripe Payment Link URL here
+    const WEBHOOK_URL = '';
+    const STRIPE_PAYMENT_URL = '';
+
+    async function handleSignup(event) {
+      event.preventDefault();
+
+      if (!STRIPE_PAYMENT_URL) {
+        alert("Please configure the Stripe Payment Link in the HTML file.");
+        return;
+      }
+
+      // Attempt to fire the webhook if configured
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            mode: 'no-cors', // Use no-cors to avoid CORS issues if the webhook doesn't support it
+            body: JSON.stringify({
+              event: 'checkout_initiated',
+              source: 'nutrition_doll_site',
+              timestamp: new Date().toISOString()
+            })
+          });
+        } catch (error) {
+          console.error('Webhook failed to send:', error);
+          // We continue to the payment link even if the webhook fails
+        }
+      }
+
+      // Redirect the user to Stripe Checkout
+      window.location.href = STRIPE_PAYMENT_URL;
+    }
+
+    // Attach event listener to all primary action buttons
+    document.addEventListener('DOMContentLoaded', () => {
+      const actionButtons = document.querySelectorAll('.btn-primary, .btn-pricing');
+      actionButtons.forEach(button => {
+        button.addEventListener('click', handleSignup);
+      });
+    });
+  </script>
+</body>
+
+</html>
